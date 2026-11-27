@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian Store</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h2>Guardian Store</h2>
+    <a href="/">Developer Dashboard</a>
+</header>
+
+<main>
+    <h1>Discover Our Products</h1>
+    <p>FlagGuardian demo shopping application</p>
+
+    <div id="flag-status">Checking checkout version...</div>
+
+    <div class="products">
+
+        <div class="product">
+            <div class="product-icon">🎧</div>
+            <h2>Wireless Headphones</h2>
+            <p>Premium sound quality</p>
+            <h3>₹1,999</h3>
+            <button onclick="checkout()">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <div class="product-icon">⌚</div>
+            <h2>Smart Watch</h2>
+            <p>Track your daily activity</p>
+            <h3>₹2,499</h3>
+            <button onclick="checkout()">Buy Now</button>
+        </div>
+
+        <div class="product">
+            <div class="product-icon">🔊</div>
+            <h2>Bluetooth Speaker</h2>
+            <p>Portable wireless speaker</p>
+            <h3>₹999</h3>
+            <button onclick="checkout()">Buy Now</button>
+        </div>
+
+    </div>
+
+    <div id="result"></div>
+
+    <p>Demo only. No real payments are processed.</p>
+</main>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

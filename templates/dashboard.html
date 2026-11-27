@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlagGuardian | Release Safety Agent</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>🛡 FlagGuardian</h2>
+        <p>AI Release Safety Agent</p>
+
+        <nav>
+            <a href="/" class="active">◈ Overview</a>
+            <a href="#performance">▥ Performance</a>
+            <a href="#features">⚑ Feature Flags</a>
+            <a href="#incident">⚠ Incident Analysis</a>
+            <a href="/shop" target="_blank">↗ Demo Store</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Powered by Flagsmith
+            <p>Development Environment</p>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1>Release Monitoring</h1>
+                <p>Monitor, detect and protect your application.</p>
+            </div>
+            <span id="connection" class="pill">Connecting...</span>
+        </header>
+
+        <section class="notice">
+            Demo environment · Simulated customer traffic
+        </section>
+
+
+<!-- Traffic Simulation Section -->
+
+<section class="panel" id="simulation">
+
+    <h2>⚡ Traffic Simulation</h2>
+
+    <p>
+        Generate 50 simulated customer checkout requests
+        to evaluate application performance.
+    </p>
+
+    <div class="simulation-controls">
+
+        <button id="simulate-btn"
+                onclick="generateTraffic()">
+            ▶ Generate Traffic
+        </button>
+
+        <span id="simulation-status">
+            Ready to simulate
+        </span>
+
+    </div>
+
+    <div id="simulation-progress" hidden>
+        <div class="simulation-loader"></div>
+        <p>Processing simulated checkout requests...</p>
+    </div>
+
+    <div id="simulation-result"></div>
+
+</section>
+
+        <section class="metrics">
+
+            <div class="card">
+                <p>Total Requests</p>
+                <h2 id="total">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Success Rate</p>
+                <h2 id="success" class="green">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Error Rate</p>
+                <h2 id="errors" class="red">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Average Latency</p>
+                <h2 id="latency">--</h2>
+            </div>
+
+        </section>
+
+        <section class="panel" id="features">
+
+            <h2>Live Feature Flags</h2>
+
+            <div class="flag-row">
+                <div>
+                    <h3>new_checkout</h3>
+                    <p>Experimental checkout system</p>
+                </div>
+
+                <span id="flag" class="pill">Loading...</span>
+            </div>
+
+        </section>
+
+        <section class="panel" id="performance">
+
+            <h2>Checkout Performance</h2>
+
+            <div class="comparison">
+
+                <div class="card">
+                    <h3 class="green">Stable Checkout</h3>
+                    <p>Requests: <span id="old-total">--</span></p>
+                    <p>Success rate: <span id="old-success">--</span></p>
+                    <p>Error rate: <span id="old-errors">--</span></p>
+                    <p>Latency: <span id="old-latency">--</span></p>
+                </div>
+
+                <div class="card">
+                    <h3 class="purple">Experimental Checkout</h3>
+                    <p>Requests: <span id="new-total">--</span></p>
+                    <p>Success rate: <span id="new-success">--</span></p>
+                    <p>Error rate: <span id="new-errors">--</span></p>
+                    <p>Latency: <span id="new-latency">--</span></p>
+                </div>
+
+            </div>
+
+            <h3>Error Rate Comparison</h3>
+
+            <p>Stable Checkout</p>
+
+            <div class="track">
+                <div id="old-bar" class="bar stable"></div>
+            </div>
+
+            <p>Experimental Checkout</p>
+
+            <div class="track">
+                <div id="new-bar" class="bar experimental"></div>
+            </div>
+
+        </section>
+
+        <section class="panel" id="incident">
+
+            <h2>⚠ Incident Detection</h2>
+
+            <div id="risk" class="incident-box">
+                Analysing application performance...
+            </div>
+
+            <p id="recommendation"></p>
+
+            <div class="ai-section">
+
+                <h2>🤖 AI Incident Analysis</h2>
+
+                <p>
+                    Analyse live performance data using the
+                    FlagGuardian AI safety agent.
+                </p>
+
+                <button id="analyze-btn"
+                        onclick="analyzeIncident()">
+                    ✨ Analyse Incident
+                </button>
+
+                <div id="ai-output">
+                    AI analysis will appear here.
+                </div>
+
+                <!-- Human Approval Section -->
+
+                <div id="approval-panel" hidden>
+
+                    <h3>Human Approval Required</h3>
+
+                    <p>
+                        A high-risk feature has been detected.
+                        Review the AI report before taking action.
+                    </p>
+
+                    <div class="approval-buttons">
+
+                        <button id="approve-btn"
+                                onclick="submitDecision('approve')">
+                            ✓ Approve Rollback
+                        </button>
+
+                        <button id="reject-btn"
+                                onclick="submitDecision('reject')">
+                            ✕ Reject Rollback
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="rollback-result"></div>
+
+                <small>
+                    Powered by Gemini AI.
+                    Human approval is required for feature changes.
+                </small>
+
+            </div>
+
+        </section>
+
+
+<!-- Recovery Verification Report -->
+
+<section class="panel" id="recovery-panel" hidden>
+
+    <h2>🛡 Recovery Verification</h2>
+
+    <div id="recovery-status" class="incident-box">
+        Waiting for recovery results...
+    </div>
+
+    <div class="comparison">
+
+        <div class="card">
+            <h3 class="red">Before Rollback</h3>
+
+            <p>Error Rate:
+                <span id="before-error">--</span>
+            </p>
+
+            <p>Success Rate:
+                <span id="before-success">--</span>
+            </p>
+
+            <p>Average Latency:
+                <span id="before-latency">--</span>
+            </p>
+        </div>
+
+        <div class="card">
+            <h3 class="green">After Rollback</h3>
+
+            <p>Error Rate:
+                <span id="after-error">--</span>
+            </p>
+
+            <p>Success Rate:
+                <span id="after-success">--</span>
+            </p>
+
+            <p>Average Latency:
+                <span id="after-latency">--</span>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="recovery-summary">
+
+        <p>Fresh requests observed:
+            <strong id="recovery-requests">--</strong>
+        </p>
+
+        <p>Error rate reduction:
+            <strong id="error-reduction">--</strong>
+        </p>
+
+        <p>Latency improvement:
+            <strong id="latency-improvement">--</strong>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Permanent Incident History -->
+
+<section class="panel" id="history">
+
+    <h2>📋 Incident History</h2>
+
+    <p>
+        Permanent record of feature rollbacks,
+        developer decisions and recovery results.
+    </p>
+
+    <div class="table-container">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Feature</th>
+                    <th>Action</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody id="history-body">
+                <tr>
+                    <td colspan="5">
+                        Loading incident history...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+        <footer>
+            FlagGuardian · Release smarter. Fail safer.
+            <p id="updated">Waiting for data...</p>
+        </footer>
+
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+
+</body>
+</html>
