@@ -253,7 +253,7 @@ production-ready monitoring or release management system.
 
 ## Demo Video
 
-Demo video link will be added before submission.
+https://youtu.be/QUg9bFq-M84
 
 ## Conclusion
 
